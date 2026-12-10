@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Watchlist | MovieFinder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Guest Welcome Screen -->
+<div id="guestScreen" class="guest-screen">
+    <div class="guest-card">
+        <h1>🎬 MovieFinder</h1>
+
+        <h2>Your Next Favorite Movie Awaits!</h2>
+
+        <p>
+            Discover popular movies, explore recommendations
+            and create your personal watchlist.
+        </p>
+
+        <button id="guestButton" class="guest-button">
+            Continue as Guest
+        </button>
+
+        <p class="guest-note">
+            Explore movies without creating an account.
+        </p>
+    </div>
+</div>
+
+    <nav>
+        <h2>
+    <a href="index.html" class="logo">🎬 MovieFinder</a>
+</h2>
+
+        <div class="nav-links">
+            <a href="index.html#home">Home</a>
+            <a href="index.html#movies">Movies</a>
+            <a href="watchlist.html">
+    ❤️ Watchlist (<span id="watchlistCount">0</span>)
+</a>
+            <a href="index.html#about">About</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="movies-section" id="watchlist">
+            <h2>❤️ My Watchlist</h2>
+            <p id="watchlistStatus">Loading your saved movies...</p>
+
+            <div class="movie-container" id="watchlistContainer"></div>
+
+            <a class="back-home" href="index.html#movies">
+                ← Back to Movies
+            </a>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 MovieFinder | Movie Recommendation System</p>
+        <p>Movie data provided by TMDB.</p>
+    </footer>
+
+    <!-- Movie Details Popup -->
+    <div class="modal" id="movieModal" aria-hidden="true">
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+
+        <div class="modal-content" role="dialog"
+             aria-modal="true" aria-labelledby="modalTitle">
+
+            <button class="modal-close" id="closeModal"
+                    type="button" aria-label="Close movie details">
+                &times;
+            </button>
+
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+<script src="guest.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

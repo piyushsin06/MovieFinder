@@ -1,0 +1,1013 @@
+
+/* =========================
+   1. GLOBAL STYLES
+========================= */
+
+:root {
+    --bg: #0b0b0f;
+    --surface: #17171e;
+    --surface-light: #22222b;
+    --accent: #e50914;
+    --accent-hover: #ff2632;
+    --text: #ffffff;
+    --muted: #b3b3bd;
+    --border: rgba(255, 255, 255, 0.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+::selection {
+    background: var(--accent);
+    color: white;
+}
+
+/* =========================
+   2. NAVIGATION BAR
+========================= */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: 74px;
+    padding: 0 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background: rgba(12, 12, 16, 0.92);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(16px);
+}
+
+nav h2 {
+    color: var(--accent);
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: #d0d0d8;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a[href="watchlist.html"] {
+    color: var(--accent);
+}
+
+/* =========================
+   3. HERO SECTION
+========================= */
+
+.hero {
+    position: relative;
+    min-height: 390px;
+    padding: 95px 20px 85px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(229, 9, 20, 0.22),
+            transparent 65%
+        ),
+        linear-gradient(180deg, #171116, var(--bg));
+}
+
+.hero h1 {
+    max-width: 800px;
+    font-size: clamp(34px, 5vw, 58px);
+    line-height: 1.12;
+    letter-spacing: -1.8px;
+    margin-bottom: 18px;
+    animation: fadeUp 0.65s ease both;
+}
+
+.hero p {
+    max-width: 600px;
+    color: var(--muted);
+    font-size: 16px;
+    margin-bottom: 30px;
+    animation: fadeUp 0.8s ease both;
+}
+
+/* =========================
+   4. SEARCH BAR
+========================= */
+
+.search-box {
+    display: flex;
+    gap: 10px;
+    width: min(100%, 560px);
+    padding: 7px;
+    background: #202027;
+    border: 1px solid #3a3036;
+    border-radius: 12px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    animation: fadeUp 0.95s ease both;
+}
+
+.search-box:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.12);
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 14px;
+    background: transparent;
+    color: white;
+    border: none;
+    outline: none;
+}
+
+.search-box input::placeholder {
+    color: #898995;
+}
+
+.search-box button,
+.movie-actions button {
+    padding: 10px 16px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: var(--accent);
+    color: white;
+    font-weight: 700;
+    transition:
+        background 0.2s,
+        transform 0.2s,
+        border-color 0.2s;
+}
+
+.search-box button:hover,
+.movie-actions button:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+/* =========================
+   5. MOVIE SECTIONS
+========================= */
+
+.movies-section,
+.about-section {
+    padding: 55px 6%;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.movies-section > h2,
+.about-section > h2 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 10px;
+}
+
+/* Genre filter and movie sorting controls */
+.filter-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 18px 0 8px;
+}
+
+.filter-bar label {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.filter-bar select {
+    min-width: 180px;
+    padding: 10px 36px 10px 12px;
+    color: #fff;
+    background: #202027;
+    border: 1px solid #3a3036;
+    border-radius: 8px;
+    font: inherit;
+    cursor: pointer;
+    outline: none;
+}
+
+.filter-bar select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.12);
+}
+
+.filter-bar option {
+    color: #fff;
+    background: #202027;
+}
+
+#statusMessage,
+#watchlistStatus {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 8px 0 24px;
+}
+
+/* =========================
+   6. MOVIE GRID
+========================= */
+
+.movie-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+/* =========================
+   7. MOVIE CARDS
+========================= */
+
+.movie-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+    animation: fadeUp 0.4s ease both;
+}
+
+.movie-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(229, 9, 20, 0.5);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.poster {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #24242d;
+    color: #aaa;
+}
+
+.poster img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s ease;
+}
+
+.movie-card:hover .poster img {
+    transform: scale(1.045);
+}
+
+.movie-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 17px;
+}
+
+.movie-info h3 {
+    font-size: 17px;
+    line-height: 1.4;
+    margin-bottom: 9px;
+    overflow-wrap: anywhere;
+}
+
+.rating {
+    color: #ffc857;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.overview {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 17px;
+}
+
+/* =========================
+   8. MOVIE ACTION BUTTONS
+========================= */
+
+.movie-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 5px;
+}
+
+.movie-actions button {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 12px;
+    padding: 10px 11px;
+}
+
+.movie-actions button.secondary {
+    background: var(--surface-light);
+    border-color: #393943;
+}
+
+.movie-actions button.secondary:hover {
+    background: #343440;
+    border-color: #555565;
+}
+
+.movie-actions button.watchlist-button {
+    background: #25252e;
+    border-color: #48404a;
+}
+
+.movie-actions button.watchlist-button:hover,
+.movie-actions button.watchlist-button.saved {
+    background: #501b26;
+    border-color: var(--accent);
+    color: #ffb8bf;
+}
+
+/* =========================
+   9. WATCHLIST EMPTY STATE
+========================= */
+
+.watchlist-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 55px 20px;
+    background:
+        radial-gradient(
+            ellipse at top,
+            rgba(229, 9, 20, 0.1),
+            transparent 70%
+        ),
+        var(--surface);
+    border: 1px dashed #42424c;
+    border-radius: 16px;
+}
+
+.watchlist-empty h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.watchlist-empty p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.back-home,
+.back-button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 20px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.back-home:hover,
+.back-button:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+/* =========================
+   10. ABOUT SECTION
+========================= */
+
+.about-section {
+    border-top: 1px solid var(--border);
+    max-width: none;
+    background: #101015;
+    padding-left: max(6%, calc((100% - 1480px) / 2));
+    padding-right: max(6%, calc((100% - 1480px) / 2));
+}
+
+.about-section p {
+    max-width: 720px;
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+/* =========================
+   11. FOOTER
+========================= */
+
+footer {
+    padding: 25px 20px;
+    text-align: center;
+    color: #92929d;
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+    background: #09090c;
+}
+
+footer p + p {
+    margin-top: 5px;
+}
+
+/* =========================
+   12. MOVIE DETAILS MODAL
+========================= */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal.active {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(8px);
+}
+
+.modal-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 780px;
+    max-height: 88vh;
+    overflow-y: auto;
+    background: #1c1c1c;
+    color: white;
+    border: 1px solid #383838;
+    border-radius: 20px;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.65);
+    transform: translateY(20px) scale(0.97);
+    transition: transform 0.3s ease;
+}
+
+.modal.active .modal-content {
+    transform: translateY(0) scale(1);
+}
+
+.modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #555;
+    border-radius: 50%;
+    background: rgba(20, 20, 20, 0.9);
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.modal-close:hover {
+    background: var(--accent);
+    transform: rotate(90deg);
+}
+
+.modal-layout {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 28px;
+    padding: 32px;
+}
+
+.modal-poster {
+    width: 100%;
+    max-height: 360px;
+    object-fit: cover;
+    border-radius: 14px;
+    background: #292929;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.modal-poster-placeholder {
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: #292929;
+    font-size: 48px;
+}
+
+.modal-info {
+    padding-top: 8px;
+    min-width: 0;
+}
+
+.modal-info h2 {
+    margin: 0 35px 12px 0;
+    font-size: 28px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.modal-rating {
+    display: inline-block;
+    padding: 7px 12px;
+    margin: 0 0 18px;
+    border-radius: 8px;
+    background: #30251a;
+    color: #ffc857;
+    font-weight: bold;
+}
+
+.modal-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.modal-meta span {
+    padding: 7px 10px;
+    background: #2a2a2a;
+    border: 1px solid #3c3c3c;
+    border-radius: 8px;
+    color: #ddd;
+    font-size: 13px;
+}
+
+.modal-info h3 {
+    margin: 18px 0 8px;
+    color: var(--accent);
+    font-size: 17px;
+}
+
+.modal-overview {
+    color: #c7c7c7;
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.modal-loading {
+    padding: 60px 25px;
+    text-align: center;
+    color: #ddd;
+}
+
+/* =========================
+   13. ANIMATIONS
+========================= */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   14. RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 1100px) {
+    .movie-container {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    nav {
+        padding: 0 4%;
+    }
+
+    .movies-section {
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+}
+
+@media (max-width: 760px) {
+    nav {
+        height: auto;
+        min-height: 70px;
+        padding: 15px 4%;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    nav h2 {
+        font-size: 22px;
+    }
+
+    .nav-links {
+        gap: 17px;
+        flex-wrap: wrap;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 340px;
+        padding: 70px 20px;
+    }
+
+    .hero h1 {
+        letter-spacing: -0.8px;
+    }
+
+    .movie-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .movie-info {
+        padding: 12px;
+    }
+
+    .movie-info h3 {
+        font-size: 15px;
+    }
+
+    .movie-actions {
+        flex-direction: column;
+    }
+
+    .movie-actions button {
+        width: 100%;
+    }
+
+    .movies-section,
+    .about-section {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    .modal {
+        padding: 12px;
+    }
+
+    .modal-content {
+        max-height: 92vh;
+        border-radius: 15px;
+    }
+
+    .modal-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 24px 20px;
+    }
+
+    .modal-poster {
+        width: 150px;
+        max-height: 225px;
+        display: block;
+        margin: 0 auto;
+    }
+
+    .modal-poster-placeholder {
+        min-height: 150px;
+    }
+
+    .modal-info {
+        padding-top: 0;
+    }
+
+    .modal-info h2 {
+        font-size: 23px;
+        margin-right: 25px;
+    }
+
+    .modal-close {
+        top: 10px;
+        right: 10px;
+    }
+}
+
+@media (max-width: 380px) {
+    .movie-container {
+        grid-template-columns: 1fr;
+    }
+
+    .poster {
+        max-height: 450px;
+    }
+
+    .search-box {
+        gap: 4px;
+    }
+
+    .search-box input {
+        padding-left: 8px;
+    }
+
+    .search-box button {
+        padding: 10px;
+    }
+}
+
+/* Respect reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Where to Watch section */
+.watch-providers {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #333;
+}
+
+.watch-providers h3 {
+    margin-bottom: 14px;
+    color: #fff;
+    font-size: 1.2rem;
+}
+
+.provider-category {
+    margin-bottom: 16px;
+}
+
+.provider-category h4 {
+    margin-bottom: 8px;
+    color: #ccc;
+    font-size: 0.95rem;
+}
+
+.provider-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+
+.provider-chip {
+    display: inline-block;
+    padding: 8px 12px;
+    background: #262626;
+    border: 1px solid #444;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+a.provider-chip:hover {
+    background: #e50914;
+    border-color: #e50914;
+}
+
+
+.watch-provider-link {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 10px 16px;
+    border-radius: 6px;
+    background: #e50914;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.watch-provider-link:hover {
+    background: #b80710;
+}
+
+.watch-provider-message {
+    color: #bbb;
+    line-height: 1.6;
+}
+
+.logo {
+    color: #e50914;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.logo:hover {
+    color: #ff4d4d;
+}
+
+
+/* Load More Movies button */
+.load-more-wrapper {
+    display: flex;
+    justify-content: center;
+    margin: 32px 0 12px;
+}
+
+.load-more-button {
+    padding: 12px 28px;
+    border: 1px solid var(--accent, #e50914);
+    border-radius: 8px;
+    background: #e50914;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.load-more-button:hover:not(:disabled) {
+    background: #c90812;
+    transform: translateY(-2px);
+}
+
+.load-more-button:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.load-more-button[hidden] {
+    display: none;
+}
+
+
+/* Keep the sort control visually consistent with the genre filter. */
+#sortMovies {
+    min-width: 190px;
+}
+.trailer-btn {
+    background: #e50914;
+    color: white;
+    border: none;
+    padding: 9px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.trailer-btn:hover {
+    background: #b20710;
+    transform: scale(1.04);
+}
+
+/* Trailer popup */
+
+.trailer-container {
+    width: 100%;
+    text-align: center;
+}
+
+.trailer-container h2 {
+    margin-bottom: 20px;
+    color: white;
+}
+
+.trailer-container iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: none;
+    border-radius: 10px;
+}
+/* Guest Welcome Screen */
+.guest-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #111;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.guest-screen[hidden] {
+    display: none !important;
+}
+
+.guest-card {
+    background: #1c1c1c;
+    color: white;
+    width: 100%;
+    max-width: 500px;
+    padding: 45px 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5);
+}
+
+.guest-card h1 {
+    color: #e50914;
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.guest-card h2 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.guest-card p {
+    color: #ccc;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.guest-button {
+    background: #e50914;
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.guest-button:hover {
+    background: #b80710;
+    transform: scale(1.04);
+}
+
+.guest-card .guest-note {
+    font-size: 13px;
+    margin-top: 20px;
+    margin-bottom: 0;
+    color: #999;
+}
