@@ -1,4 +1,4 @@
-const API_BASE = "http://localhost:5000";
+const API_BASE = "https://moviefinder-1mez.onrender.com";
 const IMAGE_BASE = "https://image.tmdb.org/t/p/w500";
 
 // Get HTML elements
